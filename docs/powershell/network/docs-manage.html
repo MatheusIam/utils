@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação - Manage-NetworkConfig.ps1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding: 2rem;
+        }
+
+        .card {
+            margin-top: 1.5rem;
+        }
+
+        .alert-danger strong {
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 1rem;
+            padding-top: 2.5rem;
+            border-radius: .3rem;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: .5rem;
+            right: .5rem;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="pb-3 mb-4 border-bottom">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../../../index.html">Hub de Documentação</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Manage-NetworkConfig.ps1</li>
+                </ol>
+            </nav>
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="display-4 mt-4">Documentação: <code>Manage-NetworkConfig.ps1</code></h1>
+                <a href="../../../scripts_ps/Manage-NetworkConfig.ps1" download class="btn btn-success btn-lg">
+                    <i data-feather="download" class="align-middle me-1"></i>
+                    <span class="align-middle">Download</span>
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <div class="alert alert-danger" role="alert">
+                <strong>Atenção!</strong> Este script realiza alterações nas configurações de rede do seu sistema. Ele
+                <strong>deve</strong> ser executado com privilégios de Administrador.
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>O que o script faz?</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">
+                        Este script PowerShell fornece um menu interativo para gerenciar as configurações de rede de um
+                        adaptador.
+                        Ele permite visualizar a configuração atual, aplicar uma configuração estática salva em um
+                        arquivo JSON (gerado pelo script <code>exportar-configrede.ps1</code>) ou redefinir o adaptador
+                        para obter IP e DNS automaticamente via DHCP.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Como Usar</h2>
+                </div>
+                <div class="card-body">
+                    <ol class="list-group list-group-numbered">
+                        <li class="list-group-item">
+                            <strong>Execute como Administrador:</strong> Clique com o botão direito no ícone do
+                            PowerShell e selecione "Executar como Administrador".
+                        </li>
+                        <li class="list-group-item">Navegue até o diretório onde o script
+                            <code>Manage-NetworkConfig.ps1</code> está localizado.</li>
+                        <li class="list-group-item">
+                            Execute o script digitando:
+                            <pre><code>.\Manage-NetworkConfig.ps1</code></pre>
+                        </li>
+                        <li class="list-group-item">
+                            O script listará todos os adaptadores de rede. Digite o <strong>número</strong>
+                            correspondente ao adaptador que você deseja gerenciar e pressione Enter.
+                        </li>
+                        <li class="list-group-item">
+                            Um menu de opções aparecerá. Digite o número da ação desejada:
+                            <ul>
+                                <li><strong>1. Ver configuração de rede atual:</strong> Mostra o IP, Gateway e DNS
+                                    atuais do adaptador selecionado.</li>
+                                <li><strong>2. Aplicar configuração de um arquivo JSON:</strong> Pede o caminho para um
+                                    arquivo <code>.json</code> e aplica as configurações dele no adaptador.</li>
+                                <li><strong>3. Resetar para DHCP:</strong> Remove as configurações estáticas e configura
+                                    o adaptador para obter IP e DNS automaticamente.</li>
+                                <li><strong>4. Selecionar outro adaptador:</strong> Volta para a tela de seleção de
+                                    adaptadores.</li>
+                                <li><strong>Q. Sair:</strong> Encerra o script.</li>
+                            </ul>
+                        </li>
+                        <li class="list-group-item">Siga as instruções para cada opção escolhida.</li>
+                    </ol>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-5 text-muted text-center">
+            <p>Gerado para o projeto de scripts PowerShell.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        feather.replace();
+
+        document.querySelectorAll('pre').forEach(pre => {
+            const button = document.createElement('button');
+            button.className = 'btn btn-sm copy-btn';
+            button.innerHTML = '<i data-feather="copy" style="width:16px;height:16px;"></i> Copiar';
+            pre.appendChild(button);
+
+            button.addEventListener('click', () => {
+                const code = pre.querySelector('code').innerText;
+                navigator.clipboard.writeText(code).then(() => {
+                    button.innerHTML = '<i data-feather="check" style="width:16px;height:16px;"></i> Copiado!';
+                    setTimeout(() => {
+                        button.innerHTML = '<i data-feather="copy" style="width:16px;height:16px;"></i> Copiar';
+                        feather.replace();
+                    }, 2000);
+                    feather.replace();
+                }).catch(err => {
+                    console.error('Falha ao copiar texto: ', err);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
